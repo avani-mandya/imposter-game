@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WHO IS THE IMPOSTER?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#06080f;
+  --bg2:#0c0f1a;
+  --bg3:#111523;
+  --cyan:#00e5ff;
+  --cyan2:#00b8cc;
+  --red:#ff2d55;
+  --red2:#cc1a38;
+  --gold:#ffc844;
+  --green:#00ff88;
+  --purple:#b44fff;
+  --text:#c8d8e8;
+  --muted:#506070;
+  --border:#1e2a3a;
+  --border2:#2a3a50;
+}
+
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:'DM Mono',monospace;
+  background:var(--bg);
+  color:var(--text);
+  cursor:crosshair;
+}
+
+/* ── SCANLINES ── */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,229,255,0.012) 2px,rgba(0,229,255,0.012) 4px);
+  pointer-events:none;z-index:9998;
+}
+
+/* ── SCROLLBARS ── */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border2)}
+
+/* ══════════════════════════════════════
+   LANDING
+══════════════════════════════════════ */
+#landing{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:1rem;
+  position:relative;
+  overflow:hidden;
+  background:radial-gradient(ellipse 80% 60% at 50% 20%,#0a1428 0%,var(--bg) 100%);
+}
+
+/* animated grid */
+#landing::before{
+  content:'';
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;
+  opacity:0.35;
+  mask-image:radial-gradient(ellipse 100% 80% at 50% 100%,black 0%,transparent 70%);
+  animation:gridshift 20s linear infinite;
+}
+
+@keyframes gridshift{from{background-position:0 0}to{background-position:60px 60px}}
+
+.landing-glow{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(80px);
+  pointer-events:none;
+}
+.glow-cyan{width:500px;height:300px;background:rgba(0,229,255,0.06);top:-50px;left:50%;transform:translateX(-50%)}
+.glow-red{width:300px;height:200px;background:rgba(255,45,85,0.08);bottom:100px;right:10%}
+.glow-purple{width:200px;height:200px;background:rgba(180,79,255,0.06);bottom:80px;left:10%}
+
+.landing-inner{
+  position:relative;z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+  max-width:520px;
+}
+
+.pre-title{
+  font-family:'DM Mono',monospace;
+  font-size:0.65rem;
+  letter-spacing:6px;
+  text-transform:uppercase;
+  color:var(--cyan);
+  margin-bottom:1.2rem;
+  opacity:0.7;
+}
+
+.main-logo{
+  font-family:'Cinzel',serif;
+  font-size:clamp(2.4rem,7vw,4.2rem);
+  font-weight:700;
+  text-align:center;
+  line-height:1;
+  letter-spacing:2px;
+  margin-bottom:0.3rem;
+  color:#fff;
+  text-shadow:0 0 40px rgba(0,229,255,0.4),0 0 80px rgba(0,229,255,0.15);
+}
+
+.logo-the{font-size:0.55em;color:var(--cyan);display:block;letter-spacing:8px;margin-bottom:0.15em}
+
+.logo-tagline{
+  font-size:0.7rem;
+  letter-spacing:3px;
+  color:var(--muted);
+  text-transform:uppercase;
+  margin-bottom:2.5rem;
+}
+
+/* ─ SETUP PANEL ─ */
+.setup-panel{
+  width:100%;
+  background:rgba(12,15,26,0.9);
+  border:1px solid var(--border2);
+  padding:1.8rem;
+  position:relative;
+  backdrop-filter:blur(12px);
+}
+
+.setup-panel::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  animation:shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer{0%,100%{opacity:0.4}50%{opacity:1}}
+
+.setup-panel::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--red),transparent);
+  opacity:0.4;
+}
+
+.panel-title{
+  font-family:'Cinzel',serif;
+  font-size:0.9rem;
+  letter-spacing:3px;
+  color:var(--cyan);
+  text-transform:uppercase;
+  text-align:center;
+  margin-bottom:1.5rem;
+  padding-bottom:1rem;
+  border-bottom:1px solid var(--border);
+}
+
+.fg{margin-bottom:1rem}
+.fg label{
+  display:block;
+  font-size:0.6rem;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:0.4rem;
+}
+.fg select,.fg input{
+  width:100%;
+  background:var(--bg);
+  border:1px solid var(--border2);
+  padding:9px 12px;
+  font-family:'DM Mono',monospace;
+  font-size:0.85rem;
+  color:var(--text);
+  outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s;
+  appearance:none;
+  -webkit-appearance:none;
+}
+.fg select:focus,.fg input:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 1px rgba(0,229,255,0.2);
+}
+
+.players-row{
+  display:flex;flex-wrap:wrap;gap:6px;
+  margin-bottom:8px;
+  min-height:30px;
+}
+.p-chip{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(0,229,255,0.08);
+  border:1px solid rgba(0,229,255,0.25);
+  padding:4px 10px;
+  font-size:0.75rem;
+  color:var(--cyan);
+  animation:popIn 0.2s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes popIn{from{transform:scale(0.7);opacity:0}to{transform:scale(1);opacity:1}}
+.p-chip button{
+  background:none;border:none;color:var(--red);cursor:pointer;
+  font-size:0.9rem;line-height:1;padding:0;
+}
+.add-row{display:flex;gap:6px}
+.add-row input{
+  flex:1;
+  background:var(--bg);border:1px solid var(--border2);
+  padding:8px 12px;
+  font-family:'DM Mono',monospace;font-size:0.82rem;
+  color:var(--text);outline:none;
+}
+.add-row input:focus{border-color:var(--cyan)}
+.add-row input::placeholder{color:var(--muted)}
+
+/* buttons */
+.btn{
+  background:transparent;
+  border:1px solid var(--border2);
+  padding:9px 18px;
+  font-family:'DM Mono',monospace;
+  font-size:0.78rem;
+  color:var(--muted);
+  cursor:pointer;
+  transition:all 0.15s;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.btn:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 12px rgba(0,229,255,0.15)}
+.btn:disabled{opacity:0.3;cursor:not-allowed}
+
+.btn-cta{
+  width:100%;
+  background:transparent;
+  border:1px solid var(--cyan);
+  padding:14px;
+  font-family:'Cinzel',serif;
+  font-size:0.95rem;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--cyan);
+  cursor:pointer;
+  margin-top:1.2rem;
+  transition:all 0.2s;
+  position:relative;
+  overflow:hidden;
+}
+.btn-cta::before{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(0,229,255,0.12),transparent);
+  transform:translateX(-100%);
+  transition:transform 0.4s;
+}
+.btn-cta:hover{background:rgba(0,229,255,0.08);box-shadow:0 0 30px rgba(0,229,255,0.2),inset 0 0 30px rgba(0,229,255,0.05)}
+.btn-cta:hover::before{transform:translateX(100%)}
+
+.how-to{
+  margin-top:1.2rem;
+  padding-top:1rem;
+  border-top:1px solid var(--border);
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6px;
+}
+.how-step{
+  font-size:0.7rem;color:var(--muted);
+  display:flex;gap:8px;align-items:flex-start;
+  line-height:1.5;
+}
+.how-step span{color:var(--cyan);font-weight:500;flex-shrink:0}
+
+/* ══════════════════════════════════════
+   OVERLAYS
+══════════════════════════════════════ */
+.overlay{
+  display:none;
+  position:fixed;inset:0;z-index:400;
+  background:rgba(6,8,15,0.96);
+  align-items:center;justify-content:center;
+  padding:1rem;
+  backdrop-filter:blur(4px);
+}
+.overlay.show{display:flex}
+
+/* Loading */
+#loading-screen{
+  display:none;
+  position:fixed;inset:0;z-index:500;
+  background:var(--bg);
+  flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:2rem;
+}
+#loading-screen.show{display:flex}
+.load-logo{
+  font-family:'Cinzel',serif;
+  font-size:1.4rem;letter-spacing:4px;
+  color:var(--cyan);
+  text-shadow:0 0 20px rgba(0,229,255,0.5);
+  animation:flicker 2s ease-in-out infinite;
+}
+@keyframes flicker{0%,100%{opacity:1}50%{opacity:0.7}75%{opacity:0.9}}
+.load-msg{font-size:0.75rem;color:var(--muted);letter-spacing:2px;min-height:1.2em}
+.load-bar{width:280px;height:1px;background:var(--border);position:relative;overflow:hidden}
+.load-bar::after{
+  content:'';position:absolute;inset-y:0;left:-50%;width:50%;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  animation:loadanim 1.2s ease-in-out infinite;
+}
+@keyframes loadanim{to{left:100%}}
+
+/* Scenario intro */
+.intro-modal{
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  max-width:640px;width:100%;
+  max-height:90vh;overflow-y:auto;
+  padding:2rem;
+  position:relative;
+  animation:slideUp 0.4s cubic-bezier(0.34,1.2,0.64,1);
+}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.intro-modal::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--red),var(--gold),var(--cyan));
+}
+
+.intro-eyebrow{font-size:0.6rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.intro-h{font-family:'Cinzel',serif;font-size:1.8rem;color:#fff;margin-bottom:1rem;line-height:1.2}
+.intro-setting{
+  font-size:0.85rem;line-height:1.8;color:var(--muted);
+  border-left:2px solid var(--gold);
+  padding:0.75rem 1rem;
+  background:rgba(255,200,68,0.04);
+  margin-bottom:1.4rem;
+  font-style:italic;
+}
+
+.suspects-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.4rem}
+.intro-suspect{
+  padding:10px 12px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  position:relative;
+  overflow:hidden;
+  transition:border-color 0.2s;
+}
+.intro-suspect::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--cyan);opacity:0;transition:opacity 0.2s;
+}
+.intro-suspect:hover{border-color:var(--border2)}
+.intro-suspect:hover::before{opacity:1}
+.isn{font-family:'DM Mono',monospace;font-size:0.85rem;color:#fff;margin-bottom:2px}
+.isr{font-size:0.72rem;color:var(--muted)}
+
+.intro-rules{
+  font-size:0.78rem;line-height:1.9;color:var(--muted);
+  border:1px dashed var(--border2);
+  padding:0.85rem 1rem;
+  margin-bottom:1.4rem;
+}
+.intro-rules strong{color:var(--text)}
+
+/* Handoff */
+.handoff-modal{
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  padding:3rem 2.5rem;
+  text-align:center;
+  max-width:400px;width:100%;
+  animation:slideUp 0.3s ease;
+  position:relative;overflow:hidden;
+}
+.handoff-modal::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+}
+.handoff-eyebrow{font-size:0.6rem;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem}
+.handoff-name{font-family:'Cinzel',serif;font-size:2.2rem;color:var(--cyan);text-shadow:0 0 20px rgba(0,229,255,0.4);margin-bottom:1rem}
+.handoff-inst{font-size:0.8rem;color:var(--muted);line-height:1.8;margin-bottom:2rem;white-space:pre-line}
+
+/* ══════════════════════════════════════
+   GAME LAYOUT
+══════════════════════════════════════ */
+#game{
+  display:none;
+  height:100vh;
+  flex-direction:column;
+  background:var(--bg);
+}
+#game.show{display:flex}
+
+/* top bar */
+.topbar{
+  height:48px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 1rem;
+  background:var(--bg2);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+  position:relative;
+}
+.topbar::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan2),transparent);
+  opacity:0.3;
+}
+.tb-left{display:flex;align-items:center;gap:1rem}
+.tb-case{
+  font-family:'Cinzel',serif;
+  font-size:0.8rem;letter-spacing:1px;
+  color:var(--cyan);
+}
+.tb-divider{width:1px;height:20px;background:var(--border)}
+.tb-player-label{font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.tb-player-name{font-size:0.8rem;color:#fff}
+.tb-right{display:flex;align-items:center;gap:1rem}
+.tb-qleft{font-size:0.75rem;letter-spacing:1px}
+.tb-qleft.warn{color:var(--gold)}
+.tb-qleft.danger{color:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.tb-abandon{
+  font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:2px;
+  text-transform:uppercase;padding:5px 10px;
+  background:transparent;border:1px solid #2a1515;
+  color:#503030;cursor:pointer;transition:all 0.2s;
+}
+.tb-abandon:hover{border-color:var(--red);color:var(--red)}
+
+/* game body */
+.game-body{
+  flex:1;overflow:hidden;
+  display:grid;
+  grid-template-columns:220px 1fr 220px;
+}
+
+/* ── LEFT: SUSPECTS ── */
+.suspects-col{
+  background:var(--bg2);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.col-header{
+  padding:10px 12px;
+  font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.suspects-list{flex:1;overflow-y:auto}
+
+.suspect-card{
+  padding:12px;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  transition:background 0.15s;
+  position:relative;
+  overflow:hidden;
+}
+.suspect-card::before{
+  content:'';
+  position:absolute;left:0;top:0;bottom:0;width:0;
+  background:var(--cyan);
+  transition:width 0.15s;
+}
+.suspect-card:hover::before{width:2px}
+.suspect-card.active::before{width:3px;background:var(--cyan)}
+.suspect-card.active{background:rgba(0,229,255,0.05)}
+.suspect-card:hover{background:rgba(255,255,255,0.02)}
+
+.sc-avatar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sc-avatar{
+  width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-size:0.8rem;font-weight:700;
+  flex-shrink:0;border:1px solid;
+  transition:box-shadow 0.2s;
+}
+.suspect-card.active .sc-avatar{box-shadow:0 0 12px currentColor}
+.sc-info{}
+.sc-name{font-size:0.82rem;color:#fff;margin-bottom:1px;line-height:1.2}
+.sc-role{font-size:0.68rem;color:var(--muted)}
+
+.suspicion-row{display:flex;align-items:center;gap:6px}
+.sus-bar{flex:1;height:2px;background:var(--border)}
+.sus-fill{height:100%;transition:width 0.8s ease}
+.sus-fill.lo{background:var(--green)}
+.sus-fill.mi{background:var(--gold)}
+.sus-fill.hi{background:var(--red);box-shadow:0 0 6px var(--red)}
+.sus-pct{font-size:0.62rem;color:var(--muted);min-width:26px;text-align:right}
+
+.sc-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.sc-tag{
+  font-size:0.58rem;letter-spacing:1px;text-transform:uppercase;
+  padding:2px 6px;border-radius:1px;border:1px solid;
+}
+.tag-q{color:var(--cyan);border-color:rgba(0,229,255,0.3);background:rgba(0,229,255,0.06)}
+.tag-e{color:var(--gold);border-color:rgba(255,200,68,0.3);background:rgba(255,200,68,0.06)}
+
+/* ── CENTER: CHAT ── */
+.chat-col{
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  background:var(--bg);
+  position:relative;
+}
+
+/* subject header */
+.subject-bar{
+  padding:10px 14px;
+  background:var(--bg2);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+  flex-shrink:0;
+  position:relative;
+}
+.subject-bar::after{
+  content:'REC';
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  font-size:0.55rem;letter-spacing:2px;color:var(--red);
+  animation:recblink 1.5s ease infinite;
+}
+@keyframes recblink{0%,100%{opacity:1}50%{opacity:0.2}}
+.sub-avatar{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-size:0.95rem;font-weight:700;
+  border:2px solid;
+  box-shadow:0 0 20px currentColor;
+  flex-shrink:0;
+  transition:box-shadow 0.3s;
+}
+.sub-name{font-family:'Cinzel',serif;font-size:1rem;color:#fff;margin-bottom:2px}
+.sub-bio{font-size:0.73rem;color:var(--muted);line-height:1.4;font-style:italic}
+
+/* messages */
+.chat-msgs{
+  flex:1;overflow-y:auto;
+  padding:1rem;
+  display:flex;flex-direction:column;
+  gap:12px;
+}
+
+.mw{display:flex;flex-direction:column;max-width:78%}
+.mw.player{align-self:flex-end;align-items:flex-end}
+.mw.npc{align-self:flex-start;align-items:flex-start}
+.mw.sys{align-self:center;max-width:100%;align-items:center}
+
+.mw-who{font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.mw-bubble{
+  padding:10px 14px;
+  font-size:0.82rem;line-height:1.7;
+  position:relative;
+}
+.mw.player .mw-bubble{
+  background:rgba(0,229,255,0.07);
+  border:1px solid rgba(0,229,255,0.25);
+  color:var(--text);
+}
+.mw.npc .mw-bubble{
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  color:var(--text);
+}
+.mw.sys .mw-bubble{
+  background:rgba(255,200,68,0.06);
+  border:1px solid rgba(255,200,68,0.2);
+  color:var(--gold);
+  font-size:0.75rem;letter-spacing:1px;
+  text-align:center;
+}
+.mw.sys.alert .mw-bubble{
+  background:rgba(255,45,85,0.07);
+  border-color:rgba(255,45,85,0.3);
+  color:var(--red);
+}
+.mw.sys.success .mw-bubble{
+  background:rgba(0,255,136,0.07);
+  border-color:rgba(0,255,136,0.3);
+  color:var(--green);
+}
+
+.typing-bubble{
+  display:flex;gap:5px;
+  padding:12px 16px;
+  background:var(--bg2);border:1px solid var(--border2);
+  width:fit-content;
+}
+.tdot{
+  width:6px;height:6px;border-radius:50%;background:var(--muted);
+  animation:tdot 1.2s ease-in-out infinite;
+}
+.tdot:nth-child(2){animation-delay:.2s}
+.tdot:nth-child(3){animation-delay:.4s}
+@keyframes tdot{0%,80%,100%{transform:translateY(0);opacity:0.3}40%{transform:translateY(-5px);opacity:1}}
+
+/* input */
+.chat-input-area{
+  padding:0.85rem 1rem;
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  flex-shrink:0;
+}
+.quick-qs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.qq{
+  font-family:'DM Mono',monospace;font-size:0.68rem;
+  padding:4px 10px;
+  background:transparent;border:1px solid var(--border);
+  color:var(--muted);cursor:pointer;
+  transition:all 0.15s;font-style:italic;
+}
+.qq:hover{border-color:var(--cyan2);color:var(--cyan)}
+.input-row{display:flex;gap:8px}
+.chat-input{
+  flex:1;
+  background:var(--bg);
+  border:1px solid var(--border2);
+  padding:9px 13px;
+  font-family:'DM Mono',monospace;font-size:0.82rem;
+  color:#fff;outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.chat-input:focus{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(0,229,255,0.15)}
+.chat-input::placeholder{color:var(--muted)}
+.chat-input:disabled{opacity:0.4}
+.ask-btn{
+  background:transparent;border:1px solid var(--cyan);
+  padding:9px 18px;
+  font-family:'DM Mono',monospace;font-size:0.75rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--cyan);cursor:pointer;
+  transition:all 0.2s;
+}
+.ask-btn:hover:not(:disabled){background:rgba(0,229,255,0.1);box-shadow:0 0 15px rgba(0,229,255,0.2)}
+.ask-btn:disabled{opacity:0.3;cursor:not-allowed}
+
+/* ── RIGHT: CASE BOARD ── */
+.board-col{
+  background:var(--bg2);
+  border-left:1px solid var(--border);
+  display:flex;flex-direction:column;
+  overflow-y:auto;
+}
+.board-section{padding:12px;border-bottom:1px solid var(--border)}
+
+.turn-item{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 8px;
+  border:1px solid var(--border);
+  margin-bottom:5px;
+  font-size:0.78rem;
+  transition:border-color 0.2s;
+}
+.turn-item.cur{border-color:var(--cyan);background:rgba(0,229,255,0.05);color:#fff}
+.turn-dot{width:7px;height:7px;border-radius:50%;background:var(--border);flex-shrink:0}
+.turn-dot.active{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.turn-dot.done{background:var(--green)}
+
+.note-area{
+  width:100%;
+  background:var(--bg);
+  border:1px solid var(--border);
+  padding:8px 10px;
+  font-family:'DM Mono',monospace;
+  font-size:0.75rem;color:var(--text);
+  resize:vertical;min-height:70px;
+  outline:none;font-style:italic;
+  line-height:1.6;
+}
+.note-area:focus{border-color:var(--cyan2)}
+.note-area::placeholder{color:var(--muted)}
+
+.clue-item{
+  font-size:0.72rem;line-height:1.5;
+  padding:6px 8px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-left:2px solid var(--gold);
+  margin-bottom:5px;
+  color:var(--muted);
+}
+.clue-item.red{border-left-color:var(--red);color:rgba(255,45,85,0.7)}
+
+.vote-section{padding:12px}
+.vote-title{
+  font-family:'Cinzel',serif;font-size:0.85rem;
+  color:var(--red);letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:10px;
+}
+.accuse-btn{
+  width:100%;
+  background:transparent;
+  border:1px solid rgba(255,45,85,0.3);
+  padding:9px 10px;
+  margin-bottom:6px;
+  font-family:'DM Mono',monospace;font-size:0.78rem;
+  color:rgba(255,45,85,0.6);cursor:pointer;
+  transition:all 0.2s;
+  text-align:left;
+  display:flex;align-items:center;gap:6px;
+}
+.accuse-btn::before{content:'▶';font-size:0.55rem;opacity:0.5}
+.accuse-btn:hover{
+  background:rgba(255,45,85,0.08);
+  border-color:var(--red);color:var(--red);
+  box-shadow:0 0 12px rgba(255,45,85,0.15);
+}
+.accuse-btn:disabled{opacity:0.2;cursor:not-allowed}
+
+.end-turn-btn{
+  width:100%;
+  background:transparent;
+  border:1px solid var(--cyan);
+  padding:11px;
+  font-family:'Cinzel',serif;font-size:0.78rem;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--cyan);cursor:pointer;
+  transition:all 0.2s;
+}
+.end-turn-btn:hover{background:rgba(0,229,255,0.08);box-shadow:0 0 20px rgba(0,229,255,0.15)}
+
+/* ══════════════════════════════════════
+   VERDICT
+══════════════════════════════════════ */
+#verdict-overlay{
+  display:none;
+  position:fixed;inset:0;z-index:800;
+  background:rgba(6,8,15,0.97);
+  align-items:center;justify-content:center;
+  padding:1rem;
+}
+#verdict-overlay.show{display:flex}
+
+.verdict-modal{
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  max-width:560px;width:100%;
+  padding:2.5rem;
+  text-align:center;
+  position:relative;overflow:hidden;
+  animation:slideUp 0.5s cubic-bezier(0.34,1.2,0.64,1);
+  max-height:90vh;overflow-y:auto;
+}
+.verdict-modal.correct::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--green),var(--cyan));
+}
+.verdict-modal.wrong::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--red),var(--purple));
+}
+
+.v-icon{font-size:3rem;margin-bottom:1rem;display:block}
+.v-headline{
+  font-family:'Cinzel',serif;font-size:2rem;
+  margin-bottom:.5rem;line-height:1.1;
+}
+.v-headline.c{color:var(--green);text-shadow:0 0 30px rgba(0,255,136,0.4)}
+.v-headline.w{color:var(--red);text-shadow:0 0 30px rgba(255,45,85,0.4)}
+.v-sub{font-size:0.82rem;color:var(--muted);margin-bottom:1.4rem;line-height:1.6}
+
+.v-reveal{
+  background:var(--bg);
+  border:1px solid var(--border2);
+  border-left:3px solid var(--gold);
+  padding:1rem 1.2rem;
+  text-align:left;
+  margin-bottom:1.4rem;
+  font-size:0.8rem;line-height:1.7;color:var(--text);
+}
+.v-reveal strong{
+  font-family:'Cinzel',serif;font-size:0.9rem;color:var(--gold);
+  display:block;margin-bottom:.3rem;
+}
+
+.v-table{width:100%;border-collapse:collapse;margin-bottom:1.4rem;font-size:0.78rem}
+.v-table th{
+  text-align:left;padding:5px 8px;
+  font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--border);
+}
+.v-table td{padding:8px;border-bottom:1px solid var(--border)}
+.v-table tr.win td{color:var(--green)}
+
+.v-btns{display:flex;gap:10px;justify-content:center}
+
+/* ══════════════════════════════════════
+   AMBIENT PARTICLES (canvas)
+══════════════════════════════════════ */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.4}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- LANDING -->
+<div id="landing">
+  <div class="landing-glow glow-cyan"></div>
+  <div class="landing-glow glow-red"></div>
+  <div class="landing-glow glow-purple"></div>
+
+  <div class="landing-inner">
+    <div class="pre-title">◈ Social Deduction · AI Interrogation ◈</div>
+    <h1 class="main-logo">
+      <span class="logo-the">Who Is</span>
+      The Imposter?
+    </h1>
+    <div class="logo-tagline">Interrogate · Deceive · Deduce</div>
+
+    <div class="setup-panel">
+      <div class="panel-title">◈ Open Case File ◈</div>
+
+      <div class="fg">
+        <label>Scenario</label>
+        <select id="scenario-select">
+          <option value="random">⬡ Random Scenario</option>
+          <option value="0">The Arctic Sabotage</option>
+          <option value="1">The Gallery Heist</option>
+          <option value="2">The Poisoned Dinner Party</option>
+          <option value="3">The Startup Betrayal</option>
+          <option value="4">The Luxury Train Mystery</option>
+        </select>
+      </div>
+
+      <div class="fg">
+        <label>Investigators</label>
+        <div class="players-row" id="players-row">
+          <span style="font-size:0.7rem;color:var(--muted);font-style:italic;align-self:center">No players yet — add one below</span>
+        </div>
+        <div class="add-row">
+          <input type="text" id="player-input" placeholder="Enter player name…" maxlength="20"
+            onkeydown="if(event.key==='Enter')addPlayer()">
+          <button class="btn" onclick="addPlayer()" style="font-size:0.7rem">+ ADD</button>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>Questions per player</label>
+        <select id="questions-select">
+          <option value="5">5 questions — Quick game</option>
+          <option value="8" selected>8 questions — Standard</option>
+          <option value="12">12 questions — Deep investigation</option>
+          <option value="15">15 questions — Grand inquest</option>
+        </select>
+      </div>
+
+      <button class="btn-cta" onclick="startGame()">⬡ BEGIN INVESTIGATION ⬡</button>
+
+      <div class="how-to">
+        <div class="how-step"><span>01</span>Each player takes turns interrogating AI suspects</div>
+        <div class="how-step"><span>02</span>One suspect is secretly guilty — find them</div>
+        <div class="how-step"><span>03</span>After all turns, each player casts a secret vote</div>
+        <div class="how-step"><span>04</span>Most votes wins. Correct accusation = victory</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loading-screen">
+  <div class="load-logo">CASE FILE LOADING</div>
+  <div class="load-msg" id="load-msg">Initialising…</div>
+  <div class="load-bar"></div>
+</div>
+
+<!-- SCENARIO INTRO -->
+<div class="overlay" id="scenario-intro">
+  <div class="intro-modal" id="intro-modal-body"></div>
+</div>
+
+<!-- HANDOFF -->
+<div class="overlay" id="handoff-overlay">
+  <div class="handoff-modal">
+    <div class="handoff-eyebrow">Pass the device to</div>
+    <div class="handoff-name" id="handoff-name">—</div>
+    <div class="handoff-inst" id="handoff-inst">Your turn begins now.</div>
+    <button class="btn-cta" onclick="dismissHandoff()" style="max-width:200px">I'M READY →</button>
+  </div>
+</div>
+
+<!-- VERDICT -->
+<div id="verdict-overlay">
+  <div class="verdict-modal" id="verdict-modal"></div>
+</div>
+
+<!-- GAME -->
+<div id="game">
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="tb-case" id="tb-case">CASE: —</div>
+      <div class="tb-divider"></div>
+      <div>
+        <div class="tb-player-label">INVESTIGATOR</div>
+        <div class="tb-player-name" id="tb-player">—</div>
+      </div>
+    </div>
+    <div class="tb-right">
+      <div class="tb-qleft" id="tb-qleft">— questions left</div>
+      <button class="tb-abandon" onclick="if(confirm('Abandon case?'))location.reload()">✕ QUIT</button>
+    </div>
+  </div>
+
+  <div class="game-body">
+    <!-- SUSPECTS -->
+    <div class="suspects-col">
+      <div class="col-header">◈ SUSPECTS</div>
+      <div class="suspects-list" id="suspects-list"></div>
+    </div>
+
+    <!-- CHAT -->
+    <div class="chat-col">
+      <div class="subject-bar" id="subject-bar">
+        <div class="sub-avatar" id="sub-avatar">?</div>
+        <div>
+          <div class="sub-name" id="sub-name">Select a suspect</div>
+          <div class="sub-bio" id="sub-bio">Click a suspect on the left to begin interrogation</div>
+        </div>
+      </div>
+      <div class="chat-msgs" id="chat-msgs"></div>
+      <div class="chat-input-area">
+        <div class="quick-qs" id="quick-qs"></div>
+        <div class="input-row">
+          <input class="chat-input" id="chat-input" placeholder="Ask a question…" disabled
+            onkeydown="if(event.key==='Enter')sendQ()">
+          <button class="ask-btn" id="ask-btn" onclick="sendQ()" disabled>ASK →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOARD -->
+    <div class="board-col">
+      <div class="col-header">◈ CASE BOARD</div>
+
+      <div class="board-section">
+        <div class="col-header" style="padding:0;margin-bottom:8px">PLAYER TURNS</div>
+        <div id="turns-list"></div>
+      </div>
+
+      <div class="board-section">
+        <div class="col-header" style="padding:0;margin-bottom:6px">YOUR NOTES</div>
+        <textarea class="note-area" id="note-area" placeholder="Record clues, contradictions, suspicions…"></textarea>
+      </div>
+
+      <div class="board-section">
+        <div class="col-header" style="padding:0;margin-bottom:6px">CLUES DETECTED</div>
+        <div id="clues-board"><div style="font-size:0.72rem;color:var(--muted);font-style:italic">No flags raised yet…</div></div>
+      </div>
+
+      <div id="vote-section" style="display:none" class="vote-section">
+        <div class="vote-title">▶ Cast Your Vote</div>
+        <div id="accuse-btns"></div>
+      </div>
+
+      <div id="end-turn-wrap" style="display:none" class="board-section">
+        <button class="end-turn-btn" onclick="endTurn()">END TURN →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── PARTICLES ───────────────────────────────────────────
+(function(){
+  const c=document.getElementById('particles');
+  const ctx=c.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<60;i++) pts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+0.3,vx:(Math.random()-.5)*0.15,vy:(Math.random()-.5)*0.15,a:Math.random()});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.a+=0.008;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(0,229,255,${0.15+0.1*Math.sin(p.a)})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ─── SCENARIOS ───────────────────────────────────────────
+const SCENARIOS=[
+  {name:"The Arctic Sabotage",tag:"ISOLATION · ESPIONAGE",setting:"An isolated Arctic research station. The power grid was sabotaged three nights ago, destroying six months of irreplaceable climate data. A blizzard has cut off all outside contact. One of the four researchers here did it — but who, and why?",characters:[
+    {name:"Dr. Mara Voss",role:"Senior Climatologist",initials:"MV",color:"#4a9fe0",bio:"15-year veteran of the station. Methodical and guarded. Recently argued with management about her controversial findings being suppressed.",backstory:"Has been secretly compiling data for a whistleblowing report to an environmental NGO. The destroyed data was her only copy."},
+    {name:"Jin Tae-yang",role:"Junior Researcher",initials:"JT",color:"#2ec87a",bio:"First assignment, eager to impress. Was spotted near the server room at 2am — claims he was getting coffee.",backstory:"Was near the server room because he heard noises and investigated. Afraid to admit this as it makes him look guilty."},
+    {name:"Freya Halvorsen",role:"Station Engineer",initials:"FH",color:"#e8a030",bio:"Knows every inch of the power systems. Oddly calm about the sabotage. Has unexplained large deposits in her bank account.",backstory:"Was paid by a fossil fuel company to steal the data before destroying it. She successfully copied it before the sabotage."},
+    {name:"Dr. Obi Nwosu",role:"Visiting Researcher",initials:"ON",color:"#b44fff",bio:"From a rival institute. His own grant funding depends on discrediting these results. Only arrived ten days ago.",backstory:"Is genuinely innocent but his institute hired him to find flaws in Mara's methodology — not sabotage it. He's hiding this agenda."}
+  ]},
+  {name:"The Gallery Heist",tag:"ART THEFT · HIGH SOCIETY",setting:"A prestigious auction house. During last night's exclusive gala, a Vermeer worth €18 million vanished. Security footage shows the alarm was disabled from the inside. Four suspects from the evening remain.",characters:[
+    {name:"Celeste Arnaud",role:"Head Curator",initials:"CA",color:"#e04090",bio:"20-year career. Championed the painting's acquisition. Her fingerprints were found on the restricted storage door.",backstory:"Was in storage checking a different piece she suspects is a forgery. Has been secretly working with an art fraud investigator."},
+    {name:"Marcus Webb",role:"Head of Security",initials:"MW",color:"#2080e0",bio:"Knows every camera blindspot. Recently turned down a job offer paying triple his salary — unusual for someone with his debts.",backstory:"Is the thief. Disabled the system, swapped the painting with a replica he had prepared for months. Has a buyer lined up in Dubai."},
+    {name:"Yuki Tanaka",role:"Insurance Appraiser",initials:"YT",color:"#38a858",bio:"Valued the painting last month. Has connections to private collectors. Left the gala early citing illness.",backstory:"Left early to meet a source who gave her information about a theft ring — she suspects Marcus but has no proof yet."},
+    {name:"Dante Rossi",role:"Wealthy Patron",initials:"DR",color:"#e87030",bio:"Has obsessed over this painting for years. Was denied purchase twice. Claims he was with guests all night, but memories are fuzzy.",backstory:"Was drunk and genuinely doesn't remember parts of the evening. He did try to make a private offer to buy the painting that night."}
+  ]},
+  {name:"The Poisoned Dinner",tag:"MURDER · COUNTRY HOUSE",setting:"A grand country estate. During Sir Reginald Ashworth's birthday dinner, the man himself collapsed and died of a rare poison. Four guests who attended were all beneficiaries of his will. Local roads are blocked by flooding.",characters:[
+    {name:"Lady Isabel Ashworth",role:"His Wife",initials:"IA",color:"#a040d0",bio:"The grieving widow — or perhaps not so grieving. Stands to inherit the estate. Was overheard arguing with him that afternoon.",backstory:"Was arguing because she discovered he was planning to change the will after learning of her affair. She is innocent of the murder."},
+    {name:"Rupert Ashworth",role:"Estranged Son",initials:"RA",color:"#d03030",bio:"Cut off financially three years ago. Recently returned after years of silence. Oddly well-prepared for the funeral arrangements.",backstory:"Poisoned his father using a substance he researched for months. Had the funeral pre-arranged because he planned this meticulously."},
+    {name:"Dr. Harriet Cole",role:"Family Physician",initials:"HC",color:"#00b8cc",bio:"Has been the family doctor for 15 years. She prescribed the medication whose interaction with the poison was lethal.",backstory:"Is innocent but terrified — the poison interacted with medication she prescribed, and she fears being blamed for negligence."},
+    {name:"Frederick Blanc",role:"Business Partner",initials:"FB",color:"#588830",bio:"Co-founder of Ashworth Industries. Stood to lose millions if Reginald sold his shares. Had motive and access to the kitchen.",backstory:"Was in the kitchen but only to secretly pocket silverware he claimed was his anyway from an old debt. Harmlessly eccentric."}
+  ]},
+  {name:"The Startup Betrayal",tag:"TECH · CORPORATE ESPIONAGE",setting:"A San Francisco startup. NovaTech's revolutionary AI algorithm was leaked to a competitor two days before their crucial Series B funding pitch. The leak came from inside. Four people had access.",characters:[
+    {name:"Priya Mehta",role:"Co-founder & CTO",initials:"PM",color:"#e040a0",bio:"Brilliant engineer, built the core algorithm. Recently received a mysterious cash transfer. Claims it was a family loan.",backstory:"The cash transfer was indeed a family loan — her mother's medical bills. She's innocent and furious about the leak."},
+    {name:"Daniel Okafor",role:"Head of Product",initials:"DO",color:"#2060d0",bio:"Responsible for investor relations. Has been talking to a rival firm 'just to keep options open'. His wife works there.",backstory:"His wife works at the competitor but he's kept a strict wall between them. The leak wasn't him — but he lied about the conversations."},
+    {name:"Sofia Reyes",role:"Lead Engineer",initials:"SR",color:"#28a848",bio:"Access to all systems. Was passed over for promotion last month and has been visibly bitter. Copied large files 48hrs before the leak.",backstory:"She sold the algorithm. Bitter about being passed over, she contacted the competitor and negotiated a job offer plus payment."},
+    {name:"Marcus Lim",role:"Venture Advisor",initials:"ML",color:"#e06020",bio:"Outside advisor with board access. Invests in multiple competing companies — a conflict he never disclosed.",backstory:"Is innocent of the leak but has undisclosed conflicts of interest. He's covering those up, which makes him look extremely suspicious."}
+  ]},
+  {name:"The Luxury Train",tag:"TRAVEL · ESPIONAGE",setting:"The Orient Express, somewhere between Budapest and Bucharest. A priceless diplomatic document has vanished from the locked compartment of Ambassador Chen. The train cannot stop. Four passengers had access to that corridor.",characters:[
+    {name:"Countess Elara",role:"Austrian Aristocrat",initials:"EV",color:"#8040e0",bio:"Travelling with an unusual amount of luggage. Charming and evasive. Was seen near the Ambassador's compartment at midnight.",backstory:"Is a retired intelligence operative on one final mission — she stole the document on behalf of a Western government. Highly trained at deception."},
+    {name:"Ambassador Chen",role:"Diplomat (Victim)",initials:"AC",color:"#2090e0",bio:"The document was in his possession. Claims he locked it before dinner but admits he had several whiskies. His own staff doubt his account.",backstory:"The Ambassador is lying — he already handed the document to a contact at the previous station. He's covering this up."},
+    {name:"Thomas Kellner",role:"Swiss Banker",initials:"TK",color:"#30a850",bio:"Travelling for a 'private merger'. Nervous, sweating. Was heard arguing with his assistant about a deadline that cannot be missed.",backstory:"Is innocent of the theft but is carrying undeclared cash — a bribery payment that has nothing to do with the document."},
+    {name:"Nadia Volkov",role:"Journalist",initials:"NV",color:"#d03030",bio:"Investigative reporter known for exposing state secrets. Conveniently aboard the same train. Has a camera with no photos on it.",backstory:"Followed a tip about the document transfer and is genuinely trying to expose the story. Saw the Countess near the compartment but hasn't reported it yet."}
+  ]}
+];
+
+const QUICK_QS=["Where were you at the time?","Who do you suspect, and why?","What are you not telling me?","Can anyone verify your alibi?","Have you noticed anything strange?","What's your relationship with the others?","Are you hiding something?","Why should I believe you?"];
+
+let G={},players=[];
+
+// ─── PLAYER MANAGEMENT ───────────────────────────────────
+function addPlayer(){
+  const inp=document.getElementById('player-input');
+  const n=inp.value.trim();
+  if(!n||players.includes(n)||players.length>=8)return;
+  players.push(n);inp.value='';
+  renderPlayersRow();
+}
+function removePlayer(i){players.splice(i,1);renderPlayersRow()}
+function renderPlayersRow(){
+  const el=document.getElementById('players-row');
+  if(!players.length){el.innerHTML='<span style="font-size:0.7rem;color:var(--muted);font-style:italic;align-self:center">No players yet — add one below</span>';return;}
+  el.innerHTML=players.map((p,i)=>`<div class="p-chip">${p}<button onclick="removePlayer(${i})">×</button></div>`).join('');
+}
+
+// ─── GAME START ───────────────────────────────────────────
+async function startGame(){
+  if(!players.length)players=['Detective'];
+  const sv=document.getElementById('scenario-select').value;
+  const si=sv==='random'?Math.floor(Math.random()*SCENARIOS.length):parseInt(sv);
+  const qpp=parseInt(document.getElementById('questions-select').value);
+
+  G={
+    scenario:SCENARIOS[si],
+    imposterIndex:Math.floor(Math.random()*4),
+    players:[...players],
+    qpp,
+    curPlayer:0,
+    curSuspect:0,
+    qUsed:0,
+    loading:false,
+    chatHistories:{0:[],1:[],2:[],3:[]},
+    msgs:[],
+    notes:{},
+    votes:{},
+    phase:'interrogate',
+    clues:[],
+    sus:[20,20,20,20],
+    qAsked:[0,0,0,0]
+  };
+
+  document.getElementById('landing').style.display='none';
+  await runLoading(['Assembling the suspects…','Sealing the dossiers…','Briefing the imposter…']);
+  showIntro();
+}
+
+async function runLoading(msgs){
+  const scr=document.getElementById('loading-screen');
+  const el=document.getElementById('load-msg');
+  scr.classList.add('show');
+  for(const m of msgs){el.textContent=m;await sleep(700)}
+  scr.classList.remove('show');
+}
+
+function showIntro(){
+  const {scenario}=G;
+  document.getElementById('intro-modal-body').innerHTML=`
+    <div class="intro-eyebrow">◈ ${scenario.tag}</div>
+    <div class="intro-h">${scenario.name}</div>
+    <div class="intro-setting">"${scenario.setting}"</div>
+    <div class="suspects-grid">${scenario.characters.map(c=>`
+      <div class="intro-suspect">
+        <div class="isn" style="color:${c.color}">${c.name}</div>
+        <div class="isr">${c.role}</div>
+      </div>`).join('')}
+    </div>
+    <div class="intro-rules">
+      Each player gets <strong>${G.qpp} questions</strong> to interrogate any suspect — switch freely between them.
+      After everyone's turn, you'll vote in secret. The group's most-voted suspect is accused.
+      Find the imposter to win.
+    </div>
+    <button class="btn-cta" onclick="document.getElementById('scenario-intro').classList.remove('show');initGameUI();showHandoff(0)">
+      ⬡ BEGIN INTERROGATION ⬡
+    </button>
+  `;
+  document.getElementById('scenario-intro').classList.add('show');
+}
+
+// ─── GAME UI ──────────────────────────────────────────────
+function initGameUI(){
+  document.getElementById('tb-case').textContent='CASE: '+G.scenario.name.toUpperCase();
+  document.getElementById('game').classList.add('show');
+  renderSuspects();
+  renderTurnsList();
+  selectSuspect(0);
+  sysMsg('The interrogation begins. Choose a suspect from the left panel.','normal');
+  updateTopBar();
+}
+
+function showHandoff(pi){
+  document.getElementById('handoff-name').textContent=G.players[pi];
+  document.getElementById('handoff-inst').textContent=`You have ${G.qpp} questions.\nInterrogate any suspect — switch freely.\nDon't let others see your screen.`;
+  document.getElementById('handoff-overlay').classList.add('show');
+}
+function showHandoffVote(pi){
+  document.getElementById('handoff-name').textContent=G.players[pi];
+  document.getElementById('handoff-inst').textContent=`Time to cast your secret vote.\nWho do you believe is the imposter?\nDon't let others see.`;
+  document.getElementById('handoff-overlay').classList.add('show');
+}
+function dismissHandoff(){
+  document.getElementById('handoff-overlay').classList.remove('show');
+  if(G.phase==='interrogate')enableInput();
+}
+
+function renderSuspects(){
+  const el=document.getElementById('suspects-list');
+  el.innerHTML=G.scenario.characters.map((c,i)=>{
+    const s=G.sus[i];
+    const fc=s>65?'hi':s>35?'mi':'lo';
+    const tags=(G.qAsked[i]>0?'<span class="sc-tag tag-q">Questioned</span>':'');
+    return`<div class="suspect-card ${G.curSuspect===i?'active':''}" onclick="selectSuspect(${i})">
+      <div class="sc-avatar-row">
+        <div class="sc-avatar" style="color:${c.color};border-color:${c.color}40;background:${c.color}12">${c.initials}</div>
+        <div class="sc-info">
+          <div class="sc-name">${c.name}</div>
+          <div class="sc-role">${c.role}</div>
+        </div>
+      </div>
+      <div class="suspicion-row">
+        <div class="sus-bar"><div class="sus-fill ${fc}" style="width:${s}%"></div></div>
+        <div class="sus-pct">${s}%</div>
+      </div>
+      <div class="sc-tags">${tags}</div>
+    </div>`;
+  }).join('');
+}
+
+function selectSuspect(i){
+  G.curSuspect=i;
+  const c=G.scenario.characters[i];
+  const av=document.getElementById('sub-avatar');
+  av.textContent=c.initials;
+  av.style.color=c.color;
+  av.style.borderColor=c.color;
+  av.style.boxShadow=`0 0 20px ${c.color}`;
+  document.getElementById('sub-name').textContent=c.name;
+  document.getElementById('sub-bio').textContent=c.bio;
+  renderSuspects();
+  renderChatForChar();
+  renderQuickQs();
+  if(G.phase==='interrogate')enableInput();
+}
+
+function renderChatForChar(){
+  const ci=G.curSuspect;
+  const el=document.getElementById('chat-msgs');
+  el.innerHTML=G.msgs.filter(m=>m.ci===ci||m.type==='sys').map(renderMsgHTML).join('');
+  scrollChat();
+}
+
+function renderMsgHTML(m){
+  if(m.type==='sys'){
+    return`<div class="mw sys ${m.s||''}"><div class="mw-bubble">${m.text}</div></div>`;
+  }
+  if(m.type==='player'){
+    return`<div class="mw player"><div class="mw-who">${m.pname}</div><div class="mw-bubble">${m.text}</div></div>`;
+  }
+  if(m.type==='npc'){
+    const c=G.scenario.characters[m.ci];
+    return`<div class="mw npc"><div class="mw-who" style="color:${c.color}">${c.name}</div><div class="mw-bubble">${m.text}</div></div>`;
+  }
+  return'';
+}
+
+function sysMsg(text,s='normal'){
+  const m={type:'sys',text,s};
+  G.msgs.push(m);
+  const el=document.getElementById('chat-msgs');
+  el.insertAdjacentHTML('beforeend',renderMsgHTML(m));
+  scrollChat();
+}
+
+function scrollChat(){
+  const el=document.getElementById('chat-msgs');
+  setTimeout(()=>{el.scrollTop=el.scrollHeight},30);
+}
+
+function renderQuickQs(){
+  document.getElementById('quick-qs').innerHTML=
+    QUICK_QS.map(q=>`<button class="qq" onclick="document.getElementById('chat-input').value='${q.replace(/'/g,"\\'")}';document.getElementById('chat-input').focus()">— ${q}</button>`).join('');
+}
+
+function updateTopBar(){
+  document.getElementById('tb-player').textContent=G.players[G.curPlayer];
+  const left=G.qpp-G.qUsed;
+  const el=document.getElementById('tb-qleft');
+  el.textContent=`${left} question${left!==1?'s':''} left`;
+  el.className='tb-qleft'+(left<=2?' danger':left<=4?' warn':'');
+}
+
+function renderTurnsList(){
+  document.getElementById('turns-list').innerHTML=G.players.map((p,i)=>{
+    const done=i<G.curPlayer||(G.phase!=='interrogate'&&i!==G.curPlayer);
+    const cur=i===G.curPlayer&&G.phase==='interrogate';
+    return`<div class="turn-item ${cur?'cur':''}">
+      <div class="turn-dot ${cur?'active':done?'done':''}"></div>
+      <span>${p}</span>
+      ${done?'<span style="margin-left:auto;font-size:0.65rem;color:var(--green)">✓</span>':''}
+      ${cur?'<span style="margin-left:auto;font-size:0.65rem;color:var(--cyan)">▶</span>':''}
+    </div>`;
+  }).join('');
+}
+
+function enableInput(){
+  if(G.phase!=='interrogate')return;
+  document.getElementById('chat-input').disabled=false;
+  document.getElementById('ask-btn').disabled=false;
+  document.getElementById('end-turn-wrap').style.display='block';
+}
+function disableInput(){
+  document.getElementById('chat-input').disabled=true;
+  document.getElementById('ask-btn').disabled=true;
+}
+
+// ─── SEND QUESTION ────────────────────────────────────────
+async function sendQ(){
+  const inp=document.getElementById('chat-input');
+  const text=inp.value.trim();
+  if(!text||G.loading||G.qUsed>=G.qpp)return;
+
+  const ci=G.curSuspect;
+  const c=G.scenario.characters[ci];
+  const isImposter=ci===G.imposterIndex;
+  const pname=G.players[G.curPlayer];
+
+  inp.value='';
+  disableInput();
+  G.loading=true;
+  G.qUsed++;G.qAsked[ci]++;
+
+  const pm={type:'player',ci,text,pname};
+  G.msgs.push(pm);
+  document.getElementById('chat-msgs').insertAdjacentHTML('beforeend',renderMsgHTML(pm));
+  G.chatHistories[ci].push({role:'user',content:`[${pname} asks]: ${text}`});
+
+  // typing indicator
+  const el=document.getElementById('chat-msgs');
+  const tid=document.createElement('div');
+  tid.id='typing-ind';tid.className='mw npc';
+  tid.innerHTML=`<div class="mw-who" style="color:${c.color}">${c.name}</div><div class="typing-bubble"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div>`;
+  el.appendChild(tid);scrollChat();
+  updateTopBar();
+
+  const sys=`You are ${c.name}, ${c.role}. You are being interrogated about a crime.
+Setting: ${G.scenario.setting}
+Your public background: ${c.bio}
+Your private truth: ${c.backstory}
+You are ${isImposter?'GUILTY — the one who committed the crime':'INNOCENT — you did not commit this crime'}.
+${isImposter?'Lie convincingly. Deflect. Occasionally redirect suspicion to others. Be plausible and emotional. Do NOT confess.':'You are innocent but guard your own secrets. You may suspect someone — act on it.'}
+Rules: Stay in character. 2-4 natural sentences. Never break the fourth wall or mention AI. Be specific and human.`;
+
+  try{
+    const r=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,system:sys,messages:G.chatHistories[ci]})
+    });
+    const d=await r.json();
+    const reply=d.content?.[0]?.text||'…';
+    G.chatHistories[ci].push({role:'assistant',content:reply});
+    detectClues(reply,c,ci);
+    const nm={type:'npc',ci,text:reply};
+    G.msgs.push(nm);
+    document.getElementById('typing-ind')?.remove();
+    document.getElementById('chat-msgs').insertAdjacentHTML('beforeend',renderMsgHTML(nm));
+  }catch(e){
+    document.getElementById('typing-ind')?.remove();
+    const em={type:'npc',ci,text:'…'};
+    G.msgs.push(em);
+    document.getElementById('chat-msgs').insertAdjacentHTML('beforeend',renderMsgHTML(em));
+  }
+
+  G.loading=false;scrollChat();renderSuspects();updateTopBar();
+  const left=G.qpp-G.qUsed;
+  if(left<=0){
+    sysMsg(`${pname} has used all their questions.`,'alert');
+    disableInput();
+    document.getElementById('end-turn-wrap').style.display='block';
+  } else {
+    enableInput();
+    if(left===2)sysMsg(`Only ${left} questions remaining for ${pname}.`);
+  }
+}
+
+function detectClues(reply,c,ci){
+  const r=reply.toLowerCase();
+  const ev=['can\'t remember','don\'t recall','not sure','maybe','i think','if i recall','i suppose'];
+  const fw=['wasn\'t','didn\'t','never','impossible','trust me','believe me','swear'];
+  if(ev.some(w=>r.includes(w))){
+    G.clues.push({text:`${c.name}: evasive — "${reply.slice(0,55)}…"`,type:'amber'});
+    G.sus[ci]=Math.min(100,G.sus[ci]+9);
+  }
+  if(fw.some(w=>r.includes(w))) G.sus[ci]=Math.min(100,G.sus[ci]+4);
+  if(G.chatHistories[ci].length>5) G.sus[ci]=Math.min(100,G.sus[ci]+2);
+  renderClues();
+}
+
+function renderClues(){
+  const el=document.getElementById('clues-board');
+  if(!G.clues.length){el.innerHTML='<div style="font-size:0.72rem;color:var(--muted);font-style:italic">No flags raised yet…</div>';return;}
+  el.innerHTML=G.clues.slice(-5).map(c=>`<div class="clue-item ${c.type==='red'?'red':''}">${c.text}</div>`).join('');
+}
+
+// ─── TURNS & VOTING ───────────────────────────────────────
+function endTurn(){
+  G.notes[G.curPlayer]=document.getElementById('note-area').value;
+  document.getElementById('note-area').value='';
+  const next=G.curPlayer+1;
+  if(next>=G.players.length){startVoting();return;}
+  G.curPlayer=next;G.qUsed=0;
+  document.getElementById('end-turn-wrap').style.display='none';
+  disableInput();renderTurnsList();updateTopBar();
+  sysMsg(`${G.players[next]}'s turn begins.`);
+  showHandoff(next);
+}
+
+function startVoting(){
+  G.phase='voting';G.curPlayer=0;
+  document.getElementById('end-turn-wrap').style.display='none';
+  disableInput();
+  sysMsg('All players have interrogated the suspects. Time to vote in secret.','alert');
+  renderTurnsList();showVotingUI();showHandoffVote(0);
+}
+
+function showVotingUI(){
+  const el=document.getElementById('vote-section');
+  el.style.display='block';
+  document.getElementById('accuse-btns').innerHTML=`
+    <div style="font-size:0.65rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">${G.players[G.curPlayer]}'s vote</div>
+    ${G.scenario.characters.map((c,i)=>`
+      <button class="accuse-btn" onclick="castVote(${i})">
+        <span style="color:${c.color}">${c.name}</span>
+        <span style="font-size:0.65rem;opacity:0.5;margin-left:4px">— ${c.role}</span>
+      </button>`).join('')}
+  `;
+}
+
+function castVote(ci){
+  G.votes[G.curPlayer]=ci;
+  const next=G.curPlayer+1;
+  if(next>=G.players.length){revealVerdict();return;}
+  G.curPlayer=next;renderTurnsList();showVotingUI();showHandoffVote(next);
+}
+
+// ─── VERDICT ──────────────────────────────────────────────
+function revealVerdict(){
+  G.phase='result';
+  document.getElementById('vote-section').style.display='none';
+  const tally={};
+  Object.values(G.votes).forEach(v=>{tally[v]=(tally[v]||0)+1});
+  let maxV=0,accIdx=-1;
+  for(const[ci,v] of Object.entries(tally)){if(v>maxV){maxV=v;accIdx=parseInt(ci)}}
+  const correct=accIdx===G.imposterIndex;
+  const imp=G.scenario.characters[G.imposterIndex];
+  const acc=G.scenario.characters[accIdx]||imp;
+  const scores=G.players.map((p,i)=>({name:p,ok:G.votes[i]===G.imposterIndex,voted:G.scenario.characters[G.votes[i]]?.name||'?'}));
+
+  const modal=document.getElementById('verdict-modal');
+  modal.className='verdict-modal '+(correct?'correct':'wrong');
+  modal.innerHTML=`
+    <span class="v-icon">${correct?'🔍':'💀'}</span>
+    <div class="v-headline ${correct?'c':'w'}">${correct?'Case Closed!':'Wrong Suspect!'}</div>
+    <div class="v-sub">${correct?`The group correctly identified <strong style="color:var(--cyan)">${imp.name}</strong> as the imposter.`:`You accused <strong style="color:var(--red)">${acc.name}</strong>, who was innocent. The real imposter walks free.`}</div>
+    <div class="v-reveal">
+      <strong>The truth about ${imp.name}:</strong>
+      ${imp.backstory}
+    </div>
+    <table class="v-table">
+      <tr><th>Player</th><th>Voted For</th><th>Result</th></tr>
+      ${scores.map(s=>`<tr class="${s.ok?'win':''}"><td>${s.name}</td><td>${s.voted}</td><td>${s.ok?'✓ Correct':'✗ Wrong'}</td></tr>`).join('')}
+    </table>
+    <div class="v-btns">
+      <button class="btn-cta" onclick="location.reload()" style="max-width:220px;padding:12px">⬡ NEW CASE ⬡</button>
+    </div>
+  `;
+  document.getElementById('verdict-overlay').classList.add('show');
+}
+
+function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement.id==='player-input')addPlayer()});
+</script>
+</body>
+</html>
